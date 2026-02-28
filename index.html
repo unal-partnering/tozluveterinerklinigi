@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO ve Meta Verileri -->
+    <title>TOZLU Veteriner Kliniği | 7/24 Acil Veteriner - Şişli, İstanbul</title>
+    <meta name="description" content="Şişli'de 7/24 açık acil veteriner kliniği. TOZLU Veteriner Kliniği olarak uzman kadromuzla kedi, köpek ve diğer can dostlarınız için ameliyat, muayene ve yoğun bakım hizmeti veriyoruz.">
+    <meta name="keywords" content="tozlu veteriner, şişli veteriner, acil veteriner istanbul, 7/24 veteriner kliniği, kedi tedavisi, köpek tedavisi, nöbetçi veteriner">
+    <meta name="author" content="UNAL Partnerlik">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Sosyal Medya ve WhatsApp Paylaşım Görünümleri İçin) -->
+    <meta property="og:title" content="TOZLU Veteriner Kliniği | 7/24 Uzman Bakım">
+    <meta property="og:description" content="Can dostlarınız için Şişli'de 7/24 kesintisiz, profesyonel veterinerlik hizmeti. Acil durumlar için hemen bize ulaşın.">
+    <meta property="og:image" content="logo.jpg">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+
+    <!-- Harici Kütüphaneler -->
+    <!-- Tailwind CSS (Modern ve Responsive Tasarım İçin) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome (İkonlar İçin) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS (Scroll Animasyonları İçin) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts (Profesyonel Tipografi İçin) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Özel Tailwind Konfigürasyonu -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fcf8eb',
+                            100: '#f7edcc',
+                            500: '#d4af37', // Gold / Altın Sarısı
+                            600: '#b5952f', // Koyu Altın
+                            900: '#1a1f3c', // Navy Blue / Lacivert
+                            dark: '#111424', // Çok Koyu Lacivert (Metinler için)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özelleştirilmiş CSS Sınıfları */
+        body { font-family: 'Outfit', sans-serif; }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero-pattern {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1596272875886-f6313ed6c99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Demo Banner Tasarımı (Gönderilen Görsele Birebir Uygun) */
+        .unal-demo-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background-color: #1e213a; /* Koyu Lacivert Arka Plan */
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px 10px 10px;
+            z-index: 99999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .unal-demo-banner:hover {
+            transform: translateY(-5px);
+        }
+        .unal-demo-icon-container {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-right: 15px;
+            background-color: transparent; /* Siyah arka plan kaldırıldı */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .unal-demo-icon-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .unal-demo-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .unal-title {
+            color: #ffc107; /* Altın Sarısı */
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .unal-subtitle {
+            color: #e2e8f0;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Yüzen WhatsApp Butonu */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            animation: pulse-green 2s infinite;
+        }
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Kart Hover Efektleri */
+        .service-card { transition: all 0.4s ease; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-gray-50 text-brand-dark antialiased">
+
+    <!-- Üst Bilgi Barı (Sadece Desktop) -->
+    <div class="hidden lg:flex justify-between items-center bg-brand-dark text-white py-2 px-8 text-sm">
+        <div class="flex items-center gap-6">
+            <span><i class="fas fa-map-marker-alt text-brand-500 mr-2"></i> Şişli, İstanbul</span>
+            <span><i class="fas fa-clock text-brand-500 mr-2"></i> 7/24 Açık Acil Servis</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="https://wa.me/905400023024" class="hover:text-brand-500 transition"><i class="fab fa-whatsapp text-lg"></i></a>
+            <a href="https://www.instagram.com/tozluvet/" target="_blank" class="hover:text-brand-500 transition"><i class="fab fa-instagram text-lg"></i></a>
+        </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="glass-header sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <img src="logo.jpg" alt="TOZLU Veteriner Logosu" class="w-12 h-12 object-contain rounded-full shadow-sm border-2 border-brand-500 bg-white">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-2xl tracking-tight text-brand-dark leading-none">TOZLU</span>
+                        <span class="text-brand-500 font-semibold text-sm tracking-widest uppercase">Veteriner Kliniği</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menü -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#hizmetler" class="text-gray-700 hover:text-brand-600 font-medium transition">Hizmetlerimiz</a>
+                    <a href="#hakkimizda" class="text-gray-700 hover:text-brand-600 font-medium transition">Hakkımızda</a>
+                    <a href="#iletisim" class="text-gray-700 hover:text-brand-600 font-medium transition">İletişim</a>
+                    
+                    <!-- Dinamik CTA Butonu -->
+                    <a href="tel:+905400023024" class="bg-brand-600 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-brand-900 transition shadow-lg flex items-center gap-2">
+                        <i class="fas fa-phone-alt animate-bounce"></i> Acil Ara
+                    </a>
+                </div>
+
+                <!-- Mobil Menü Butonu -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark text-2xl focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menü İçeriği -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#hizmetler" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50 rounded-md">Hizmetlerimiz</a>
+                <a href="#hakkimizda" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50 rounded-md">Hakkımızda</a>
+                <a href="#iletisim" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50 rounded-md">İletişim</a>
+                <a href="tel:+905400023024" class="block w-full text-center mt-4 bg-brand-600 text-white px-6 py-3 rounded-xl font-semibold shadow-md">
+                    <i class="fas fa-phone-alt mr-2"></i> Acil: 0540 002 30 24
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern relative h-[85vh] flex items-center justify-center text-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-dark/90"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="inline-block bg-brand-500/20 text-brand-100 backdrop-blur-md border border-brand-500/30 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wider mb-6">
+                <i class="fas fa-heartbeat text-red-400 mr-2"></i> İSTANBUL ŞİŞLİ'DE 7/24 AÇIK
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Can Dostlarınız İçin <br> <span class="text-brand-500">Uzman Dokunuş.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                Gecenin bir yarısı ya da günün en yoğun saati fark etmez. Profesyonel kadromuz ve tam donanımlı kliniğimizle minik dostlarınızın sağlığı güvende.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:+905400023024" class="bg-white text-brand-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-50 transition shadow-xl flex items-center justify-center gap-3 group">
+                    <i class="fas fa-phone text-brand-600 group-hover:animate-ping"></i> Hemen Ara
+                </a>
+                <a href="https://wa.me/905400023024?text=Merhaba,%20veteriner%20hizmetleriniz%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="bg-[#25D366] text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-[#20b858] transition shadow-xl flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-2xl"></i> WhatsApp'tan Yazın
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acil Durum Barı -->
+    <section class="bg-brand-600 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-brand-500/50">
+                <div class="p-4" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-ambulance text-4xl mb-4 text-brand-100"></i>
+                    <h3 class="text-xl font-bold mb-2">Acil Müdahale</h3>
+                    <p class="text-brand-100 text-sm">7/24 travma, zehirlenme ve acil durum müdahaleleri.</p>
+                </div>
+                <div class="p-4" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-microscope text-4xl mb-4 text-brand-100"></i>
+                    <h3 class="text-xl font-bold mb-2">Modern Laboratuvar</h3>
+                    <p class="text-brand-100 text-sm">Anında sonuç veren cihazlarla hızlı ve kesin teşhis.</p>
+                </div>
+                <div class="p-4" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-user-md text-4xl mb-4 text-brand-100"></i>
+                    <h3 class="text-xl font-bold mb-2">Uzman Hekimler</h3>
+                    <p class="text-brand-100 text-sm">Alanında tecrübeli ve hayvan sevgisiyle dolu bir ekip.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hizmetlerimiz -->
+    <section id="hizmetler" class="py-24 relative bg-fixed bg-center bg-cover" style="background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- Buzlu Cam Katmanı -->
+        <div class="absolute inset-0 bg-white/90 backdrop-blur-sm"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-600 font-bold tracking-widest uppercase text-sm mb-2">Kapsamlı Sağlık Çözümleri</h2>
+                <h3 class="text-4xl font-extrabold text-brand-dark">Klinik Hizmetlerimiz</h3>
+                <div class="w-24 h-1.5 bg-brand-500 mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hizmet 1 -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Aşılama ve Koruma</h4>
+                    <p class="text-gray-600 mb-4">Kedi ve köpeklerinizin yaşlarına ve yaşam koşullarına uygun, kişiselleştirilmiş aşı takvimi uygulamaları.</p>
+                </div>
+
+                <!-- Hizmet 2 (Simgesi Güncellendi) -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Cerrahi Operasyonlar</h4>
+                    <p class="text-gray-600 mb-4">Kısırlaştırma, yumuşak doku ve ortopedi cerrahisinde steril ameliyathane koşulları ve uzman cerrahlık.</p>
+                </div>
+
+                <!-- Hizmet 3 -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Ağız ve Diş Sağlığı</h4>
+                    <p class="text-gray-600 mb-4">Detartraj (diş taşı temizliği), diş çekimi ve periyodik ağız bakımı ile dostunuzun yaşam kalitesini artırın.</p>
+                </div>
+
+                <!-- Hizmet 4 -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Dijital Röntgen & USG</h4>
+                    <p class="text-gray-600 mb-4">Son teknoloji ultrason ve dijital röntgen cihazlarımızla iç organların ve iskelet sisteminin detaylı incelenmesi.</p>
+                </div>
+
+                <!-- Hizmet 5 -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="500">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Yatarak Tedavi & Yoğun Bakım</h4>
+                    <p class="text-gray-600 mb-4">Kritik durumdaki hastalarımız için oksijen destekli, ısı kontrollü özel yoğun bakım üniteleri.</p>
+                </div>
+
+                <!-- Hizmet 6 -->
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 relative overflow-hidden group shadow-sm" data-aos="fade-up" data-aos-delay="600">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-white shadow-md rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-dark mb-3">Pet Kuaför & Bakım</h4>
+                    <p class="text-gray-600 mb-4">Anestezisiz profesyonel makine ve makas traşı, tırnak kesimi, banyo ve tüy bakımı hizmetleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Yorumları / Güven Alanı -->
+    <section class="py-20 relative bg-brand-50" id="hakkimizda">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1628009368231-7bb7cbcb8122?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="TOZLU Veteriner Ekibi" class="rounded-3xl shadow-2xl border-4 border-white">
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fab fa-google text-2xl text-red-500"></i>
+                        <span class="text-xl font-bold text-gray-800">4.0 / 5.0</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">(105 Değerlendirme)</span>
+                    </div>
+                    <h3 class="text-4xl font-extrabold text-brand-dark mb-6">Neden Bizi Seçmelisiniz?</h3>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        TOZLU Veteriner Kliniği olarak, evcil hayvanlarınızın sadece bir hayvan değil, ailenizin bir parçası olduğunun bilincindeyiz. Şişli'deki merkezimizde, modern tıbbın tüm imkanlarını kullanarak şefkatli ve bilimsel bir yaklaşımla hizmet veriyoruz.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                            <i class="fas fa-quote-left text-brand-100 text-4xl absolute top-4 right-4"></i>
+                            <p class="italic text-gray-600 mb-4">"İlk kedimi farklı bir veterinerden sahiplendim... TOZLU ile tanıştıktan sonra kedimin sağlığı tamamen güven ellerde. Kesinlikle tavsiye ederim."</p>
+                            <h5 class="font-bold text-brand-dark">- Müge K.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim & Lokasyon -->
+    <section id="iletisim" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-dark rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                
+                <!-- İletişim Bilgileri -->
+                <div class="lg:w-1/2 p-12 text-white relative overflow-hidden" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl -z-0"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-bold mb-8">Bizimle İletişime Geçin</h2>
+                        <p class="text-gray-300 mb-10">Acil durumlarda lütfen hiç çekinmeden doğrudan telefon numaramızı arayın. Rutin kontroller için mesaj atabilirsiniz.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Adresimiz</h4>
+                                    <p class="text-gray-300">Cumhuriyet, Ergenekon Cd. No:38,<br>34380 Şişli/İstanbul</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">7/24 Telefon</h4>
+                                    <a href="tel:+905400023024" class="text-gray-300 hover:text-white transition text-lg">0540 002 30 24</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Çalışma Saatleri</h4>
+                                    <p class="text-gray-300"><span class="bg-green-500/20 text-green-400 px-2 py-1 rounded font-semibold text-sm mr-2">AÇIK</span> 7 Gün 24 Saat Hizmetinizdeyiz</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Haritalar (Gerçek Harita Eklendi) -->
+                <div class="lg:w-1/2 min-h-[400px] bg-gray-200 relative" data-aos="fade-left">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Cumhuriyet,+Ergenekon+Cd.+No:38,+34380+Şişli/İstanbul&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; position: absolute; inset: 0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+                <div class="md:col-span-5">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <img src="logo.jpg" alt="Logo" class="w-10 h-10 object-contain rounded-full bg-white p-1" onerror="this.src='https://via.placeholder.com/150?text=Logo'">
+                        <span class="font-bold text-2xl text-white tracking-tight">TOZLU Veteriner</span>
+                    </a>
+                    <p class="text-gray-400 mb-6 max-w-sm">Şişli'de minik dostlarınız için en güvenilir sağlık merkezi. Modern teknoloji ve uzman kadromuzla 7/24 yanınızdayız.</p>
+                </div>
+                
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold mb-6 text-lg">Hızlı Menü</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-brand-500 transition">Anasayfa</a></li>
+                        <li><a href="#hizmetler" class="text-gray-400 hover:text-brand-500 transition">Hizmetlerimiz</a></li>
+                        <li><a href="#hakkimizda" class="text-gray-400 hover:text-brand-500 transition">Hakkımızda</a></li>
+                        <li><a href="#iletisim" class="text-gray-400 hover:text-brand-500 transition">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold mb-6 text-lg">Sosyal Medya</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/tozluvet/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-500 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-500 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-500 transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 TOZLU Veteriner Kliniği. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Ünal Partnerlik Demo Banner -->
+    <div class="unal-demo-banner" data-aos="fade-up" data-aos-offset="0">
+        <div class="unal-demo-icon-container">
+            <img src="unal.jpg" alt="Unal Partnerlik">
+        </div>
+        <div class="unal-demo-text">
+            <span class="unal-title">UNAL PARTNERLİK</span>
+            <span class="unal-subtitle">DEMO WEBSİTESİDİR</span>
+        </div>
+    </div>
+
+    <!-- Yüzen WhatsApp Butonu -->
+    <a href="https://wa.me/905400023024" target="_blank" class="floating-wa" title="WhatsApp'tan Ulaşın">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Dosyaları ve Fonksiyonlar -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS Animasyon Başlatma
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800, // Animasyon süresi
+                easing: 'ease-in-out',
+                once: true, // Scroll yapıldığında sadece bir kere çalışsın
+                offset: 50 // Animasyonun tetiklenme noktası
+            });
+        });
+
+        // Mobil Menü Aç/Kapat Mantığı
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Menü linklerine tıklandığında mobil menüyü kapat
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Efekti (Aşağı inince gölge ve blur ekleme)
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
